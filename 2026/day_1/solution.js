@@ -39,9 +39,9 @@ output: the product of the top 3 most common IDs on the list
 
 */
 
-import { getTodaysInput } from "../javascripts/import.js";
+import { getInputText } from "../javascripts/import.js";
 
-let input = await getTodaysInput();
+let input = await getInputText();
 let inputArr = input.split('\n');
 
 function makeTally() {

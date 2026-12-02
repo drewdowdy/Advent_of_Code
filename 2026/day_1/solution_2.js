@@ -1,6 +1,6 @@
-import { getTodaysInput } from "../javascripts/import.js";
+import { getInputText } from "../javascripts/import.js";
 
-let input = await getTodaysInput();
+let input = await getInputText();
 let inputArr = input.split('\n');
 
 function makeTally() {

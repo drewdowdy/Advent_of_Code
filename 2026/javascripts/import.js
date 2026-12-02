@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-async function getTodaysInput() {
+async function getInputText() {
   let input;
   try {
     input = await readFile('input.txt', 'utf8');
@@ -11,4 +11,4 @@ async function getTodaysInput() {
   return input;
 }
 
-export {getTodaysInput};
+export {getInputText};
