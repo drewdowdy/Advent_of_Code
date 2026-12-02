@@ -1,4 +1,4 @@
-import { getTodaysInput } from "../import.js";
+import { getTodaysInput } from "../javascripts/import.js";
 
 let input = await getTodaysInput();
 let inputArr = input.split('\n');

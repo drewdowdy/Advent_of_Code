@@ -39,7 +39,7 @@ output: the product of the top 3 most common IDs on the list
 
 */
 
-import { getTodaysInput } from "../import.js";
+import { getTodaysInput } from "../javascripts/import.js";
 
 let input = await getTodaysInput();
 let inputArr = input.split('\n');
