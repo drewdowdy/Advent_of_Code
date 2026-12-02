@@ -11,4 +11,4 @@ async function getTodaysInput() {
   return input;
 }
 
-export {getTodaysInput}
+export {getTodaysInput};
