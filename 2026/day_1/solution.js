@@ -36,35 +36,35 @@ output: the product of the top 3 most common IDs on the list
 - change them to numbers
 - get their product
 
-
 */
 
 import { getInputText } from "../javascripts/import.js";
 
-let input = await getInputText();
-let inputArr = input.split('\n');
+function parseIds(input) {
+  return input.split('\n').map(Number);
+}
 
-function makeTally() {
-  return inputArr.reduce((tally, id) => {
+function tally(ids) {
+  return ids.reduce((tally, id) => {
     tally[id] = (tally[id] || 0) + 1;
     return tally;
   }, {});
 }
 
-function getSortedEntries(tally) {
-  return Object.entries(tally).sort((a, b) => {
-    return b[1] - a[1];
-  });
+function topNIds(tally, n) {
+  return Object.entries(tally).sort(([, a], [, b]) => {
+    return b - a;
+  })
+  .slice(0, n)
+  .map(([id]) => id);
 }
 
-function main() {
-  let tally = makeTally();
-  let sorted = getSortedEntries(tally);
-  let topThreeEntries = sorted.slice(0, 3);
-  let topIds = topThreeEntries.map(entry => Number(entry[0]));
-  
-  let solution = topIds.reduce((product, id) => id * product, 1);
-  console.log(solution);
+function product(numsArr) {
+  return numsArr.reduce((product, num) => num * product, 1);
 }
 
-main();
+let ids = parseIds(await getInputText());
+let topThree = topNIds(tally(ids), 3);
+let solution = product(topThree);
+console.log(solution);
+

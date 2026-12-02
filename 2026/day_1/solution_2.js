@@ -1,29 +1,29 @@
 import { getInputText } from "../javascripts/import.js";
 
-let input = await getInputText();
-let inputArr = input.split('\n');
+function parseIds(input) {
+  return input.split('\n').map(Number);
+}
 
-function makeTally() {
-  return inputArr.reduce((tally, id) => {
+function tally(ids) {
+  return ids.reduce((tally, id) => {
     tally[id] = (tally[id] || 0) + 1;
     return tally;
   }, {});
 }
 
-function getSortedEntries(tally) {
-  return Object.entries(tally).sort((a, b) => {
-    return a[1] - b[1]; // changed to ascending
-  });
+function bottomNIds(tally, n) {
+  return Object.entries(tally).sort(([, a], [, b]) => {
+    return a - b;
+  })
+  .slice(0, n)
+  .map(([id]) => id);
 }
 
-function main() {
-  let tally = makeTally();
-  let sorted = getSortedEntries(tally);
-  let bottomThreeEntries = sorted.slice(0, 3);
-  let bottomIds = bottomThreeEntries.map(entry => Number(entry[0]));
-  
-  let solution = bottomIds.reduce((product, id) => id * product, 1);
-  console.log(solution);
+function product(numsArr) {
+  return numsArr.reduce((product, num) => num * product, 1);
 }
 
-main();
+let ids = parseIds(await getInputText());
+let topThree = bottomNIds(tally(ids), 3);
+let solution = product(topThree);
+console.log(solution);
