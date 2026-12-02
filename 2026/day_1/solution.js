@@ -30,7 +30,7 @@ output: the product of the top 3 most common IDs on the list
 
 === BRAINSTORM ===
 
-- generate a talley hash
+- generate a tally hash
 - sort the hash by tally (decending)
 - get the top 3 keys
 - change them to numbers
