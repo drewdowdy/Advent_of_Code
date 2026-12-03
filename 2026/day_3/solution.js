@@ -70,49 +70,21 @@ function determineSquareNum(grid) {
   return count;
 }
 
+const examples = [
+  {grid: ['#.#.#', '.....', '#.#.#', '.....', '#.#.#'], expected: 5},
+  {grid: ['#####', '#####', '#####', '#####', '#####'], expected: 30},
+  {grid: ['#..#', '.##.', '.##.', '#..#'], expected: 2},
+  {grid: ['#...#', '.....', '..#.#', '.....', '#.#.#'], expected: 2},
+  {grid: ['.##..', '.##.#', '.....', '#.##.', '..##.'], expected: 2},
+  {grid: ['#.###', '.##.#', '##.##', '.#.#.', '.##.#'], expected: 1},
+  {grid: ['#...#', '.....', '.....', '.....', '#...#'], expected: 1},
+];
+
 function logExamples() {
-  let grid1 = [ '#.#.#', '.....', '#.#.#', '.....', '#.#.#' ];
-  let solution1 = determineSquareNum(grid1);
-  console.log(solution1 === 5);
-  
-  let grid2 = [ '#####', '#####', '#####', '#####', '#####' ];
-  let solution2 = determineSquareNum(grid2);
-  console.log(solution2 === 30);
-
-  let input3 = `#..#
-.##.
-.##.
-#..#`;
-  let grid3 = parseToGrid(input3);
-  let solution3 = determineSquareNum(grid3);
-  console.log(solution3 === 2);
-
-  let input4 = `#...#
-.....
-..#.#
-.....
-#.#.#`;
-  let grid4 = parseToGrid(input4);
-  let solution4 = determineSquareNum(grid4);
-  console.log(solution4 === 2);
-
-  let input5 = `.##..
-.##.#
-.....
-#.##.
-..##.`;
-  let grid5 = parseToGrid(input5);
-  let solution5 = determineSquareNum(grid5);
-  console.log(solution5 === 2);
-
-  let input6 = `#.###
-.##.#
-##.##
-.#.#.
-.##.#`;
-  let grid6 = parseToGrid(input6);
-  let solution6 = determineSquareNum(grid6);
-  console.log(solution6 === 1);
+  examples.forEach(({ grid, expected }, i) => {
+    let actual = determineSquareNum(grid);
+    console.log(`${i + 1}. ${actual === expected}`);
+  });
 }
 
 logExamples();
